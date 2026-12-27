@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: community
+  name: OrderDesk
+  version: 1.0.0
+  repository: ''
+  compatibility:
+    langbot:
+      min: 4.12.4
+  label:
+    zh_Hans: OrderDesk 私聊订单助手
+    en_US: OrderDesk
+  description:
+    zh_Hans: LangBot 私聊订单插件。LLBot 通过 NTQQ 协议接入 QQ，通过 OneBot 11 与 LangBot 通信。支持人工核款发卡、客服提醒与调价审批，默认关闭。
+    en_US: LangBot order plugin for QQ via LLBot (NTQQ) and OneBot 11. Manual payment checks, digital delivery, support alerts and price reviews. Disabled by default.
+  icon: assets/icon.svg
+spec:
+  permissions:
+    capabilities:
+    - bot.read
+    - bot.message.send
+    workspace_operations: []
+  config:
+  - name: live_enabled
+    type: boolean
+    label:
+      zh_Hans: 启用订单处理（配置完成后再开启）
+      en_US: Enable order handling after configuration
+    default: false
+  - name: bot_uuid
+    type: bot-selector
+    label:
+      zh_Hans: 绑定的 OneBot v11 机器人
+      en_US: Bound OneBot v11 bot
+    default: ''
+  - name: bot_qq
+    type: string
+    label:
+      zh_Hans: 机器人账号
+      en_US: Bot account ID
+    default: ''
+  - name: admin_qq
+    type: string
+    label:
+      zh_Hans: 接单与核款的管理员账号
+      en_US: Order administrator account ID
+    default: ''
+  - name: store_dir
+    type: string
+    label:
+      zh_Hans: 项目目录外的私有数据目录（绝对路径）
+      en_US: Absolute private directory outside the plugin
+    default: ''
+  - name: monitor_prices
+    type: boolean
+    label:
+      zh_Hans: 每 12 小时检查进价，仅向管理员提出涨价建议
+      en_US: Request approval for increased costs every 12 hours
+    default: false
+  - name: price_url
+    type: string
+    label:
+      zh_Hans: 可选的公开 HTTPS 进价表地址
+      en_US: Optional public HTTPS JSON price feed
+    default: ''
+  components:
+    EventListener:
+      fromDirs:
+      - path: components/event_listener/
+  pages: []
+execution:
+  python:
+    path: main.py
+    attr: OrderDesk
+

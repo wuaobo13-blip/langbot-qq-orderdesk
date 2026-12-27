@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "key": "morning",
+      "title": "晨光月卡",
+      "aliases": ["晨光", "月卡"],
+      "sale": "12.50",
+      "cost": "8.50",
+      "terms": "示例服务，有效期一个月。请先确认适用范围。",
+      "warranty": "开通异常可凭订单号联系管理员核查。",
+      "delivery": "请在自己的服务页面按说明使用。",
+      "url": ""
+    },
+    {
+      "key": "hills",
+      "title": "远山月卡",
+      "aliases": ["远山", "月卡"],
+      "sale": "18.00",
+      "cost": "0",
+      "terms": "虚构商品，仅用于演示流程。",
+      "warranty": "需要帮助请提供订单号。",
+      "delivery": "请妥善保管凭证。",
+      "url": ""
+    }
+  ],
+  "methods": [
+    {"name": "方式甲", "aliases": ["甲"], "image": "a.png"},
+    {"name": "方式乙", "aliases": ["乙"], "image": "b.png"}
+  ]
+}
+
